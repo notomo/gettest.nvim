@@ -2,7 +2,11 @@ local helper = require("ntf.helper")
 local plugin_name = helper.get_module_root(...)
 
 helper.root = helper.find_plugin_root(plugin_name)
-vim.opt.packpath:prepend(vim.env.TESTPACK_PACKPATH or vim.fs.joinpath(helper.root, "spec/.shared/packages"))
+vim.api.nvim_set_option_value(
+  "packpath",
+  vim.env.TESTPACK_PACKPATH or vim.fs.joinpath(helper.root, "spec/.shared/packages"),
+  { operation = "prepend" }
+)
 require("assertlib").register(require("ntf.assert").register)
 
 -- Parsers are installed here (by spec/lua/gettest/install_parsers.lua, run before
@@ -14,7 +18,7 @@ helper.parser_dir = vim.fs.joinpath(helper.root, "spec/.shared/ts-parsers")
 
 function helper.before_each()
   vim.cmd.packadd("nvim-treesitter")
-  vim.opt.runtimepath:append(helper.parser_dir)
+  vim.api.nvim_set_option_value("runtimepath", helper.parser_dir, { operation = "append" })
   require("nvim-treesitter").setup({
     install_dir = helper.parser_dir,
   })

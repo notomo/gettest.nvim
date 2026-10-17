@@ -3,8 +3,12 @@
 -- does not complete inside ntf's headless worker processes (and `nvim --clean`,
 -- which the workers use, drops the user site dir from runtimepath), so the specs
 -- cannot install parsers themselves; they only `has_parser`-check and reuse these.
-vim.opt.packpath:prepend(vim.fs.joinpath(vim.fn.getcwd(), "spec/.shared/packages"))
-vim.opt.runtimepath:prepend(vim.fn.getcwd())
+vim.api.nvim_set_option_value(
+  "packpath",
+  vim.fs.joinpath(vim.fn.getcwd(), "spec/.shared/packages"),
+  { operation = "prepend" }
+)
+vim.api.nvim_set_option_value("runtimepath", vim.fn.getcwd(), { operation = "prepend" })
 
 local helper = require("gettest.test.helper")
 helper.before_each()
